@@ -8,15 +8,32 @@ function parseNote(note) {
   };
 }
 
-// Read all notes
-function getAllNotes() {
-  const notes = db
-    .prepare(
-      `
-    SELECT * FROM notes
-  `,
-    )
-    .all();
+// Read all notes or filter notes by tag
+function getAllNotes(tag) {
+  let notes;
+
+  if (tag !== undefined) {
+    notes = db
+      .prepare(
+        `
+      SELECT * FROM notes
+      WHERE EXISTS (
+        SELECT 1
+        FROM json_each(notes.tags)
+        WHERE json_each.value = ?
+      )
+    `,
+      )
+      .all(tag);
+  } else {
+    notes = db
+      .prepare(
+        `
+      SELECT * FROM notes
+    `,
+      )
+      .all();
+  }
 
   return notes.map(parseNote);
 }

@@ -121,10 +121,22 @@ function validateNote(title, body, tags) {
   return null;
 }
 
-// Get all notes
+// Get all notes or filter notes by tag
 app.get("/api/notes", (req, res) => {
+  const tag = req.query.tag;
+
+  // Validate the tag parameter
+  if (tag !== undefined && (typeof tag !== "string" || tag.trim() === "")) {
+    return res.status(400).json({
+      error: "Invalid tag parameter",
+    });
+  }
+
   try {
-    const allNotes = notes.getAllNotes();
+    const allNotes = notes.getAllNotes(
+      tag === undefined ? undefined : tag.trim(),
+    );
+
     res.json(allNotes);
   } catch (error) {
     console.error(error);
