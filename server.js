@@ -5,6 +5,8 @@ const notes = require("./notes");
 
 const app = express();
 const PORT = 3000;
+// Parse JSON request bodies
+app.use(express.json());
 
 // Serve static files
 app.use("/img", express.static(path.join(__dirname, "img")));
@@ -99,6 +101,25 @@ app.get("/api/temp", (req, res) => {
     result: Number(result.toFixed(2)),
   });
 });
+// Validate note data
+function validateNote(title, body, tags) {
+  if (typeof title !== "string" || title.trim() === "") {
+    return "Title must not be empty";
+  }
+
+  if (typeof body !== "string") {
+    return "Body must be a string";
+  }
+
+  if (
+    !Array.isArray(tags) ||
+    !tags.every((tag) => typeof tag === "string" && tag.trim() !== "")
+  ) {
+    return "Tags must be an array of non-empty strings";
+  }
+
+  return null;
+}
 
 // Get all notes
 app.get("/api/notes", (req, res) => {
@@ -109,6 +130,35 @@ app.get("/api/notes", (req, res) => {
     console.error(error);
     res.status(500).json({
       error: "Failed to retrieve notes",
+    });
+  }
+});
+
+// Create a new note
+app.post("/api/notes", (req, res) => {
+  const { title, body = "", tags = [] } = req.body || {};
+
+  // Validate input data
+  const validationError = validateNote(title, body, tags);
+
+  if (validationError) {
+    return res.status(400).json({
+      error: validationError,
+    });
+  }
+
+  try {
+    const newNote = notes.createNote(
+      title.trim(),
+      body,
+      tags.map((tag) => tag.trim()),
+    );
+
+    res.status(201).json(newNote);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      error: "Failed to create note",
     });
   }
 });
