@@ -163,6 +163,51 @@ app.post("/api/notes", (req, res) => {
   }
 });
 
+// Update an existing note
+app.put("/api/notes/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const { title, body = "", tags = [] } = req.body || {};
+
+  // Validate the note ID
+  if (!Number.isSafeInteger(id) || id <= 0) {
+    return res.status(400).json({
+      error: "Invalid note ID",
+    });
+  }
+
+  // Validate input data
+  const validationError = validateNote(title, body, tags);
+
+  if (validationError) {
+    return res.status(400).json({
+      error: validationError,
+    });
+  }
+
+  try {
+    const updatedNote = notes.updateNote(
+      id,
+      title.trim(),
+      body,
+      tags.map((tag) => tag.trim()),
+    );
+
+    // Check if the note exists
+    if (!updatedNote) {
+      return res.status(404).json({
+        error: "Note not found",
+      });
+    }
+
+    res.json(updatedNote);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      error: "Failed to update note",
+    });
+  }
+});
+
 // Start the server
 app.listen(PORT, () => {
   console.log(`Server started on port ${PORT}`);
