@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="./srs/styles.css">
+    <link rel="icon" href="./img/farzad.png" type="image/x-icon">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#c2410c">
+
+    <style>
+        nav {
+            margin-top: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+        }
+    </style>
+
+    <title>About Me</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>Farzad Afzalli</h1>
+        <h2>Entrepreneur and Startup Enthusiast</h2>
+
+        <span class="startup-badge">Startup Mindset</span>
+
+        <nav>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#business">Business Approach</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <img src="./img/farzad.png" alt="Portrait of Farzad Afzalli" width="200" height="200">
+
+        <p>
+            I am a student interested in technology, entrepreneurship, and building useful digital products.
+            I enjoy learning how ideas can be turned into real projects that solve everyday problems.
+        </p>
+
+        <section id="skills">
+            <h2>Skills</h2>
+
+            <ul>
+                <li>Marketing</li>
+                <li>Project Management</li>
+                <li>Financial Planning</li>
+                <li>Product Development</li>
+            </ul>
+        </section>
+
+        <!-- Lab 5: Startup ideas management -->
+        <section id="projects">
+            <h2>Startup Ideas</h2>
+
+            <div class="idea-controls">
+                <button id="add-idea-btn" type="button">Add Idea</button>
+                <button id="delete-last-btn" type="button">Delete Last</button>
+                <button id="toggle-ideas-btn" type="button">Hide Ideas</button>
+                <button id="theme-toggle-btn" type="button">Toggle Theme</button>
+            </div>
+
+            <div id="ideas-container" class="startup-cards">
+
+                <article class="startup-card">
+                    <h3>Smart Booking Platform</h3>
+
+                    <p>
+                        <strong>Target Audience:</strong>
+                        Small local businesses
+                    </p>
+
+                    <p>
+                        <strong>Metric:</strong>
+                        Monthly bookings
+                    </p>
+
+                    <button type="button" class="delete-idea-btn">
+                        Delete
+                    </button>
+                </article>
+
+                <article class="startup-card">
+                    <h3>Student Learning Hub</h3>
+
+                    <p>
+                        <strong>Target Audience:</strong>
+                        University students
+                    </p>
+
+                    <p>
+                        <strong>Metric:</strong>
+                        Monthly active users
+                    </p>
+
+                    <button type="button" class="delete-idea-btn">
+                        Delete
+                    </button>
+                </article>
+
+                <article class="startup-card">
+                    <h3>Local Business Marketplace</h3>
+
+                    <p>
+                        <strong>Target Audience:</strong>
+                        Small businesses and customers
+                    </p>
+
+                    <p>
+                        <strong>Metric:</strong>
+                        Monthly transactions
+                    </p>
+
+                    <button type="button" class="delete-idea-btn">
+                        Delete
+                    </button>
+                </article>
+
+                <article class="startup-card">
+                    <h3>AI Productivity Assistant</h3>
+
+                    <p>
+                        <strong>Target Audience:</strong>
+                        Students and professionals
+                    </p>
+
+                    <p>
+                        <strong>Metric:</strong>
+                        Daily active users
+                    </p>
+
+                    <button type="button" class="delete-idea-btn">
+                        Delete
+                    </button>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="metrics-section">
+            <h2>Key Metrics</h2>
+
+            <div class="metrics-grid">
+
+                <article class="metric-card">
+                    <h3>MAU</h3>
+                    <p>Monthly Active Users</p>
+
+                    <meter min="0" max="100" value="75">
+                        75%
+                    </meter>
+
+                    <p>
+                        Measures the number of users who actively use the product
+                        during a month.
+                    </p>
+                </article>
+
+                <article class="metric-card">
+                    <h3>LTV</h3>
+                    <p>Customer Lifetime Value</p>
+
+                    <meter min="0" max="100" value="65">
+                        65%
+                    </meter>
+
+                    <p>
+                        Represents the estimated value a customer brings to the
+                        business during their relationship with the company.
+                    </p>
+                </article>
+
+                <article class="metric-card">
+                    <h3>CAC</h3>
+                    <p>Customer Acquisition Cost</p>
+
+                    <meter min="0" max="100" value="40">
+                        40%
+                    </meter>
+
+                    <p>
+                        Shows how much the business spends to acquire a new customer.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <aside id="business">
+            <h2>My Business Approach</h2>
+
+            <p>
+                My key value is to create useful products that solve real problems
+                and bring real value to people.
+            </p>
+        </aside>
+
+        <form id="contact">
+            <h2>Contact Me</h2>
+
+            <label for="name">Name</label>
+
+            <input type="text" id="name" name="name" placeholder="Enter your name">
+
+            <label for="email">Email</label>
+
+            <input type="email" id="email" name="email" placeholder="Enter your email">
+
+            <label for="message">Message</label>
+
+            <textarea id="message" name="message" placeholder="Write your message"></textarea>
+
+            <button type="submit" style="cursor: pointer;">
+                Send
+            </button>
+        </form>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Farzad Afzalli</p>
+    </footer>
+
+    <script src="./js/script.js"></script>
+
+</body>
+
+</html>
