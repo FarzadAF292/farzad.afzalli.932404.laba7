@@ -1,6 +1,7 @@
 const express = require("express");
 const path = require("path");
 const db = require("./database");
+const notes = require("./notes");
 
 const app = express();
 const PORT = 3000;
@@ -97,6 +98,19 @@ app.get("/api/temp", (req, res) => {
     to: to,
     result: Number(result.toFixed(2)),
   });
+});
+
+// Get all notes
+app.get("/api/notes", (req, res) => {
+  try {
+    const allNotes = notes.getAllNotes();
+    res.json(allNotes);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      error: "Failed to retrieve notes",
+    });
+  }
 });
 
 // Start the server
